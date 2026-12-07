@@ -426,7 +426,10 @@ dependencies = [
  "askama",
  "askama_derive",
  "axum",
+ "http-body-util",
+ "serde_json",
  "tokio",
+ "tower",
  "tower-http",
 ]
 

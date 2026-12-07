@@ -41,6 +41,40 @@
       content="A technology company building custom software, web and mobile applications, and cloud infrastructure. We make products people love."
     />
 
+    <!-- structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.mylo.dev/#organization",
+            "name": "PT MYLO TEKNOLOGI WIJAYA",
+            "alternateName": "Mylo",
+            "legalName": "PT MYLO TEKNOLOGI WIJAYA",
+            "url": "https://www.mylo.dev/",
+            "description": "A technology company building custom software, web and mobile applications, and cloud infrastructure.",
+            "email": "hello@mylo.dev",
+            "telephone": "+6285121020001",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "ID"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.mylo.dev/#website",
+            "name": "PT MYLO TEKNOLOGI WIJAYA",
+            "url": "https://www.mylo.dev/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://www.mylo.dev/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+
     {% include "umami.html" %}
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -102,20 +136,22 @@
     <main id="top" class="flex-1 w-full">
       <!-- hero -->
       <section class="container mx-auto px-4 pt-20 pb-16 max-w-4xl">
-        <h1
+        <!-- rotating greeting is decorative, so it stays out of the heading outline and screen readers -->
+        <p
           class="font-jersey text-6xl sm:text-7xl text-black mb-8 text-left fade-me no-select"
+          aria-hidden="true"
           hx-post="/next-hello"
           hx-trigger="every 2s"
           hx-swap="innerHTML transition:true"
         >
           {{ hello }}
-        </h1>
-        <p
+        </p>
+        <h1
           class="font-mono text-xl sm:text-2xl text-black leading-relaxed max-w-2xl"
         >
-          We are a technology company building custom software, web and mobile
+          PT MYLO TEKNOLOGI WIJAYA builds custom software, web and mobile
           applications, and the infrastructure that powers them.
-        </p>
+        </h1>
         <p class="font-mono text-base text-gray-500 mt-4">
           We make products people love.
         </p>
